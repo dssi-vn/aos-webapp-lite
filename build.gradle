@@ -49,7 +49,10 @@ allprojects {
 
 tasks.withType(PublishToMavenRepository).configureEach { it.enabled = false }
 
+ext.aosVersion = '9.0.1'
+
 dependencies {
+  api "com.axelor.apps:axelor-base:$aosVersion"
   gradle.appModules.each { dir ->
     implementation project(":modules:$dir.name")
   }
